@@ -10,6 +10,8 @@ Cloud 체크아웃에는 `git lfs install --local`의 필터와 pre-push가 설�
 
 ## Codex
 
+Windows 새 세션에서 저장소 스킬 5개가 활성 상태였고, QA 스킬을 직접 지정했을 때 해당 인계 지시가 적용됐다. 이 채팅에서 진단과 독립 검증을 서브에이전트에 위임했다. 새 로컬 세션의 `config/read`는 실제 체크아웃의 프로젝트 설정이 미신뢰 상태라고 응답했고 `hooks/list` 결과는 0개였다. 저장소 역할 `studio_maker`와 `studio_reviewer`의 이름 지정 호출 및 SessionStart 자동 실행은 사용자 신뢰 승인 후 재확인한다. Codex에서 실제 Git 체크아웃을 열고 프로젝트 신뢰와 `git status --short --branch` 훅의 승인을 확인한다. Git pre-commit은 Codex 승인과 독립적으로 커밋 시 실행된다.
+
 로컬 클라이언트의 프로젝트 `.codex/hooks.json`에는 SessionStart 이벤트의 `git status --short --branch` 한 건이 있다. Cloud CLI 0.172.0-alpha.2에서 hooks 기능이 stable/true였고, 이 체크아웃의 기본 신뢰 상태에서 app-server 조회 결과 활성 프로젝트 훅은 0개였다. 명령 자체는 실제 Git에서 실행했고 설정 구조와 명령을 회귀 테스트했다. 호스팅 채팅과 사용자 PC에서 SessionStart 자동 발화는 미검증이다. 로컬에서 활성화하려면 저장소와 해당 명령을 확인한 후 클라이언트의 신뢰 UI에서 승인하고 새 세션에서 브랜치 출력을 확인한다. [공식 훅 문서](https://developers.openai.com/codex/hooks/)
 
 | 시점 | 실행 방법 |

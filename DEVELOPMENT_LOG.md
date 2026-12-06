@@ -1,11 +1,20 @@
 # Project_U 개발 로그
 
+## 2026-12-07 · Windows 로컬 통합 · HOST-01
+
+- 공통 조상은 `522b3a7`이다. 기존 `main`의 기획 커밋 `5b82167`과 검증된 번들의 `work` 커밋 `135f23f`를 `9532c4f`에서 병합했다. 로컬 복구 브랜치는 `backup/pre-studio-20261207`이다.
+- Windows에서 같은 디렉터리로 취급되는 `Docs`와 `docs`의 Git 경로를 기존 `Docs/`로 통일했다. [기존 기획 원문](Docs/GAME_DESIGN.md)의 내용을 보존하고 루트 기획 문서에서 연결했다.
+- Git pre-commit이 실제 스테이징 내용을 검사하는지 재현했다. 정상 커밋은 통과했다. 필수 스킬 삭제, 제목만 남은 문서, LFS 포인터를 거치지 않은 테스트 파일은 차단됐다. Windows Git이 자체 경로에서 제공하는 LFS도 테스트에 포함하도록 실행 가능 여부를 `git lfs version`으로 확인한다.
+- [Windows 도구 실측](Docs/ENVIRONMENT.md)과 [훅 운영](Docs/HOOKS.md)에 확인 범위를 기록했다. 테스트용 파일은 임시 폴더와 Git에서 제외된 로컬 진단 폴더에 생성했다.
+- 일반 사용자·시스템 PATH로 시작한 Windows PowerShell에서 `tools/windows.ps1`로 진단, 구조 검사, 단위 테스트를 다시 실행했다. 운영 문서 9개, 스킬 5개, Python 파일 9개가 검사를 통과했다. 테스트 17건 중 16건 통과, POSIX 실행 파일을 사용하는 모의 UE 테스트 1건은 Windows에서 건너뛰었다.
+- Codex가 저장소 스킬 5개를 읽었고 QA 스킬을 실제로 적용했다. 사용자 신뢰 승인이 필요한 프로젝트 훅과 역할 호출은 HOST-02로 추적한다.
+
 ## 2026-12-07 · 스튜디오 최초 구축 · OPS-01/02/03
 
-- 기준은 GitHub `minsupanda/Project_U`의 `522b3a7`이며 작업 시작 시 추적 파일 두 개와 깨끗한 작업 트리를 확인했다. 상세 환경은 [조사표](docs/ENVIRONMENT.md)에 보관한다.
+- 기준은 GitHub `minsupanda/Project_U`의 `522b3a7`이며 작업 시작 시 추적 파일 두 개와 깨끗한 작업 트리를 확인했다. 상세 환경은 [조사표](Docs/ENVIRONMENT.md)에 보관한다.
 - Lead가 호스트 조사, 스킬 작성, 검증 도구, Git 훅/LFS, 운영 문서, 독립 QA를 분담했다. 게임 방향과 엔진 버전은 사용자 승인 대기 상태다.
 - 저장소 운영 문서 9종, 분야별 스킬과 Codex 역할, 호스트 진단·경량 검사·UE 후속 검사·Blender 렌더 진입점을 구성했다.
-- Linux 컴파일러에서 C++ 오브젝트·링크·실행을 확인했다. Blender 4.3.2에서 bpy 호출 및 256×64 PNG의 저장과 재읽기를 확인했다. [렌더 결과](docs/evidence/blender-probe.png)
+- Linux 컴파일러에서 C++ 오브젝트·링크·실행을 확인했다. Blender 4.3.2에서 bpy 호출 및 256×64 PNG의 저장과 재읽기를 확인했다. [렌더 결과](Docs/evidence/blender-probe.png)
 - 렌더 검사 첫 실행에서 18% 회색의 파일 값 0.462745를 선형 값 0.18과 비교해 실패했다. 디스크 바이트를 비색상 데이터로 읽고 sRGB 인코딩 기준으로 비교하도록 수정했다. 재실행에서 4개 샘플이 모두 통과했다.
 - 다음 실기 검증은 HOST-01 사용자 PC 조사다. 실제 Unreal 프로젝트가 준비되면 ENG-02에서 에디터 부팅, C++ 또는 Blueprint 컴파일, PIE, 선택한 Automation suite, 대상 기기 실행을 재검증한다.
 
@@ -19,4 +28,4 @@
 
 - 독립 QA는 단위 테스트 17건, 필수 스킬 삭제, 문서 내부 링크, Git 속성, G++와 bpy를 재검사했다. 로컬 역할 TOML 필수 필드 검사와 호스팅 채팅의 위임 실행을 각각 확인했다.
 - CLI app-server의 강제 스킬 재탐색에서 repo 스킬 5개가 활성화됐다. SessionStart의 명령과 Git 훅 실행은 검증했다. 현재 신뢰 상태의 hooks/list 결과는 빈 목록이며 프로젝트 훅의 자동 실행은 후속 로컬 세션에서 확인한다.
-- 실제 UE 준비 검사는 프로젝트 0개로 exit 2를 반환했다. 임시 fixture에 대한 명령·보고서 검사는 UE 실기 검증과 구분한다. [명령별 검증 출력](docs/evidence/verification.txt)
+- 실제 UE 준비 검사는 프로젝트 0개로 exit 2를 반환했다. 임시 fixture에 대한 명령·보고서 검사는 UE 실기 검증과 구분한다. [명령별 검증 출력](Docs/evidence/verification.txt)

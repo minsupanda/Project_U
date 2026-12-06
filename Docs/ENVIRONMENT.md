@@ -1,5 +1,20 @@
 # Project_U 개발 환경 조사
 
+## Windows PC 실측 · 2026-12-07
+
+Windows 11 Home x64에서 바탕 화면에 전달된 `doctor.py`를 읽고 저장소의 `tools/doctor.py`와 Git blob이 같음을 확인했다. 실제 체크아웃을 `--project-root`로 지정해 일반 셸과 Visual Studio x64 개발 환경에서 각각 실행했다. 개인 경로가 담긴 JSON과 로그는 Git에서 제외한 `.project-u-local/`에 보관한다.
+
+| 대상 | 확인한 결과 |
+| --- | --- |
+| Unreal Engine 5.8.4 | 명령줄 에디터에서 프로젝트 없이 Python 커맨드릿을 실행해 엔진 버전을 읽고 종료 코드 0을 확인했다. Build.bat와 RunUAT.bat가 있으며, 설치 엔진의 UnrealBuildTool에서 `-Mode=ValidatePlatforms -Platforms=Win64 -OutputSDKs`를 실행해 `Win64 VALID 10.0.22621.0`를 확인했다. |
+| Visual Studio Community 2026 18.10 | x64 개발 환경에서 MSVC 19.51.36257과 Clang 22.1.3으로 C++ 오브젝트 생성·링크·실행에 성공했다. 일반 셸에서는 MSVC 링크가 실패하므로 x64 개발 환경을 사용한다. MSBuild 18.10, CMake 4.3.1, Ninja 1.13.2도 실행했다. |
+| Windows SDK | 10.0.22621.0과 10.0.26100.0 각각에서 엔진 선호 계열의 MSVC 14.50.35738로 Windows 헤더·리소스·라이브러리를 사용하는 임시 프로그램을 빌드하고 실행했다. |
+| Blender 5.2.1 LTS | 백그라운드에서 bpy 버전을 확인했다. 저장소의 Cycles 검사로 256×64 PNG를 저장해 다시 읽고 sRGB 샘플 4개를 모두 검증했다. |
+| Python·Git | 엔진에 포함된 Python 3.11.8로 진단과 단위 테스트를 실행했다. Codex 세션에서 Git 2.56.0.windows.4와 Git LFS 3.8.1을 확인하고 로컬 필터와 훅을 설치했다. |
+| 프로젝트 검증 | 체크아웃에 Unreal 프로젝트 0개. 검증 도구가 이 조건에서 종료 코드 2를 반환했다. Editor 타깃 빌드, PIE, 패키징, 게임 Automation Test는 프로젝트 생성 승인 이후에 진행한다. |
+
+## Cloud 구축 당시 기록 · 2026-12-07
+
 2026-12-07 서울 기준. 아래 실측 호스트는 Codex Cloud의 Debian GNU/Linux 13 x86_64, 체크아웃은 `/workspace/Project_U`다. `git ls-remote origin HEAD`와 로컬 기준 커밋은 `522b3a73e87bb27ebc2263da3ef387bdf284445f`로 일치했다. 당시 추적 파일은 README.md와 .gitignore 두 개였다. GitHub 연결에서 저장소 및 공개 범위를 조회했다.
 
 데스크톱 프로젝트 목록에는 Windows의 Project_U 폴더가 등록돼 있고 목록의 Git 플래그는 false였다. 현재 셸에서 해당 드라이브를 열거나 명령을 실행할 연결은 제공되지 않았다. PC 원격 진입이나 자격 증명은 설정하지 않았다. PC의 운영체제 세부 버전, 설치 디렉터리와 SDK 호환성은 HOST-01에서 직접 측정한다.

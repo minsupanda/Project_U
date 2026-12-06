@@ -84,8 +84,11 @@ class GitHookTests(unittest.TestCase):
         self.install(expected=1)
         self.assertFalse((self.root / "custom-hooks").exists())
 
-    @unittest.skipUnless(shutil.which("git-lfs"), "Git LFS unavailable")
     def test_unfiltered_and_filtered_binary(self):
+        # Git for Windows can resolve LFS from its exec path outside PATH.
+        if subprocess.run(["git", "lfs", "version"], cwd=self.root, env=self.env,
+                          capture_output=True).returncode:
+            self.skipTest("Git LFS unavailable")
         self.install()
         asset = self.root / "Fixture.umap"
         asset.write_bytes(b"temporary LFS sample")

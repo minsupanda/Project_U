@@ -5,9 +5,10 @@ P0는 현재 단계나 후속 작업을 막는 항목, P1은 그 다음 단계�
 | ID | 우선 | 작업 | 담당 | 의존성 | 상태·종료 조건 |
 | --- | --- | --- | --- | --- | --- |
 | OPS-01 | P0 | 초기 저장소와 현재 실행 호스트 식별 | Lead | 없음 | 완료. 522b3a7, 원격 HEAD 및 초기 추적 파일 2개 확인 |
-| OPS-02 | P0 | 운영 문서, 전문 스킬, 경량 검사와 변경 검증 경로 구축 | Lead·도구 담당 | OPS-01 | Cloud 완료. 실행 경로·실패 입력·제한은 [환경 조사](docs/ENVIRONMENT.md)와 [개발 로그](DEVELOPMENT_LOG.md) 참조 |
+| OPS-02 | P0 | 운영 문서, 전문 스킬, 경량 검사와 변경 검증 경로 구축 | Lead·도구 담당 | OPS-01 | Cloud 완료. 실행 경로·실패 입력·제한은 [환경 조사](Docs/ENVIRONMENT.md)와 [개발 로그](DEVELOPMENT_LOG.md) 참조 |
 | OPS-03 | P0 | 구축 결과 독립 검토와 재검증 | QA | OPS-02 | Cloud 완료. 독립 리뷰 수정 후 테스트 17건 통과, 렌더 픽셀 일치. PC 실기는 HOST-01로 추적 |
-| HOST-01 | P0 | 사용자 PC의 Unreal, Blender, 컴파일러, Git/LFS 조사 | Lead·도구 담당 | PC에서 실행할 수 있는 작업 세션 또는 진단 출력 | 대기. 실행 호스트, 발견 경로, 버전, 프로브 결과 확인 |
+| HOST-01 | P0 | 사용자 PC의 Unreal, Blender, 컴파일러, Git/LFS 조사 | Lead·도구 담당 | Windows 체크아웃 | 완료. 두 SDK로 x64 실행, UBT의 Win64 판정, Blender 렌더, Git 훅을 확인했다. [실측 결과](Docs/ENVIRONMENT.md) |
+| HOST-02 | P1 | 프로젝트 역할 호출과 Codex 시작 훅의 자동 실행 실측 | 사용자·QA | 실제 체크아웃에 대한 Codex 신뢰 및 명령 훅 승인 | 대기. 새 세션에서 두 이름 지정 역할의 결과와 SessionStart 훅 이벤트를 확인한다. [훅 운영](Docs/HOOKS.md) |
 | DES-01 | P0 | Chat 기획을 확인하고 첫 플레이 검증 범위 확정 | 사용자·게임 디자인 | 사용자 기획 | 승인 대기. [GAME_DESIGN.md](GAME_DESIGN.md)에 출처와 수용 기준 연결 |
 | ENG-01 | P0 | 엔진 버전, SDK, 플랫폼과 프로젝트 유형 결정 | 사용자·Lead | HOST-01, DES-01 | 결정 대기. 호환성 근거와 사용자 승인 기록 |
 | ENG-02 | P1 | 프로젝트 생성 후 부팅과 첫 빌드·테스트 | 엔진 담당·QA | ENG-01 | 차단. 실제 프로젝트에서 [TECHNICAL_DESIGN.md](TECHNICAL_DESIGN.md)의 관련 검증 실행 |

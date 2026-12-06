@@ -15,7 +15,7 @@
 ## 작업 완료 조건
 
 1. 기획은 [GAME_DESIGN.md](GAME_DESIGN.md), 시각 기준은 [ART_BIBLE.md](ART_BIBLE.md), 기술 의존성은 [TECHNICAL_DESIGN.md](TECHNICAL_DESIGN.md)를 대조한다. 출처·라이선스와 에셋 담당자를 기록한다.
-2. 변경 후 `python tools/validate.py`를 실행한다. 도구 변경 시 `python -m unittest discover -s tests -v`와 관련 도구의 실제 진입점을 시험한다. Git 훅 구성과 수동 대체는 [docs/HOOKS.md](docs/HOOKS.md)를 따른다.
+2. 변경 후 `python tools/validate.py`를 실행한다. 도구 변경 시 `python -m unittest discover -s tests -v`와 관련 도구의 실제 진입점을 시험한다. Git 훅 구성과 수동 대체는 [Docs/HOOKS.md](Docs/HOOKS.md)를 따른다.
 3. 기능 통합 시 [QUALITY_STANDARDS.md](QUALITY_STANDARDS.md)에 따른 실행·시각·성능 증거를 확보한다. 프로젝트와 엔진이 준비되면 `python tools/ue_verify.py --help`에서 실제 대상의 빌드/자동화 옵션을 선택한다. PIE, 패키징, 네트워크, GPU 측정 결과는 각각 실행한 조건에서만 기록한다.
 4. 리뷰 발견 사항에 심각도·재현 방법·수정·재검증 결과를 붙인다. 차단된 검사는 원인, 재개 조건, 담당자를 남긴다. 같은 실패가 반복되면 해당 스킬이나 검증 절차도 수정해 다시 실행한다.
 5. 새 의사결정은 DECISIONS.md, 단계와 의존성은 [ROADMAP.md](ROADMAP.md)와 TASKS.md, 수행 결과는 DEVELOPMENT_LOG.md에 반영한다. 마지막으로 변경 목록과 근거를 다시 대조한다.
