@@ -1,0 +1,44 @@
+Project_U · Debian 13 x86_64 · Cloud integration checks
+
+$ python3 tools/validate.py
+PASS: 9 operating documents, 5 skill files, 9 Python sources
+exit=0
+
+$ python3 -m unittest discover -s tests -v
+test_blender_exit_zero_requires_python_marker (test_doctor.InventoryTests.test_blender_exit_zero_requires_python_marker) ... ok
+test_missing_explicit_blender_does_not_fall_back (test_doctor.InventoryTests.test_missing_explicit_blender_does_not_fall_back) ... ok
+test_no_compile_result_if_driver_did_not_create_an_object (test_doctor.InventoryTests.test_no_compile_result_if_driver_did_not_create_an_object) ... ok
+test_no_project_root_rejected (test_doctor.InventoryTests.test_no_project_root_rejected) ... ok
+test_project_scan_skips_generated_files (test_doctor.InventoryTests.test_project_scan_skips_generated_files) ... ok
+test_registered_versions_and_custom_paths (test_doctor.InventoryTests.test_registered_versions_and_custom_paths) ... ok
+test_existing_hooks_and_custom_directory_preserved (test_hooks.GitHookTests.test_existing_hooks_and_custom_directory_preserved) ... ok
+test_index_cannot_drop_required_skill (test_hooks.GitHookTests.test_index_cannot_drop_required_skill) ... ok
+test_partially_staged_and_new_skill (test_hooks.GitHookTests.test_partially_staged_and_new_skill) ... ok
+test_session_start_payload (test_hooks.GitHookTests.test_session_start_payload) ... ok
+test_unfiltered_and_filtered_binary (test_hooks.GitHookTests.test_unfiltered_and_filtered_binary) ... ok
+test_build_and_editor_command_sequence (test_validate.UnrealEvidenceTests.test_build_and_editor_command_sequence) ... ok
+test_discovery_ignores_generated_descriptor_and_rejects_ambiguity (test_validate.UnrealEvidenceTests.test_discovery_ignores_generated_descriptor_and_rejects_ambiguity) ... ok
+test_only_successful_requested_tests_pass (test_validate.UnrealEvidenceTests.test_only_successful_requested_tests_pass) ... ok
+test_readiness_and_zero_exit_without_report (test_validate.UnrealEvidenceTests.test_readiness_and_zero_exit_without_report) ... ok
+test_front_matter_and_broken_python (test_validate.ValidationTests.test_front_matter_and_broken_python) ... ok
+test_missing_documents_and_skills (test_validate.ValidationTests.test_missing_documents_and_skills) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.835s
+
+OK
+exit=0
+
+$ python3 tools/ue_verify.py
+BLOCKED: found 0 project descriptors under /workspace/Project_U; supply --project PATH
+exit=2
+
+$ git check-attr filter -- Content/Maps/Test_BuiltData.uasset SourceArt/Props/door.png Content/Maps/Test.umap Assets/source.blend
+Content/Maps/Test_BuiltData.uasset: filter: lfs
+SourceArt/Props/door.png: filter: lfs
+Content/Maps/Test.umap: filter: lfs
+Assets/source.blend: filter: lfs
+exit=0
+
+$ git check-ignore -- Content/Maps/Test_BuiltData.uasset SourceArt/Props/door.png
+exit=1

@@ -1,0 +1,6 @@
+# Unreal packages and Blender sources are binary and require a single editor.
+*.uasset filter=lfs diff=lfs merge=lfs -text
+*.umap filter=lfs diff=lfs merge=lfs -text
+*.blend filter=lfs diff=lfs merge=lfs -text
+SourceArt/**/*.png filter=lfs diff=lfs merge=lfs -text
+SourceArt/**/*.tga filter=lfs diff=lfs merge=lfs -text
