@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "git status --short --branch",
+            "timeout": 10,
+            "statusMessage": "Project_U 작업 브랜치와 변경 파일 확인"
+          }
+        ]
+      }
+    ]
+  }
+}
