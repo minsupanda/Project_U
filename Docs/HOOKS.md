@@ -8,6 +8,8 @@
 
 Cloud 체크아웃에는 `git lfs install --local`의 필터와 pre-push가 설치돼 있다. 새 체크아웃에서는 `git lfs version`, `git config --get filter.lfs.process`, `git rev-parse --git-path hooks/pre-push`와 해당 파일을 확인한다. 기존 훅과 충돌이 없고 필터가 필요하면 `git lfs install --local`을 실행한다. 기존 훅이 있으면 LFS의 병합 안내를 따른다. Git 훅은 클론으로 복사되지 않는다.
 
+스테이징 검사는 루트 운영 문서와 함께 `Docs/GAME_DESIGN.md`, 프로젝트 스킬, `.codex/agents/*.toml`을 인덱스에서 읽는다. 필수 역할의 이름·설명·지침을 검사하고 AGENTS.md, 기획 안내, 필수 스킬과 역할 지침이 공식 기획 원본을 가리키는지 확인한다. 구성 검사는 기획 내용에 대한 사용자 승인을 대신하지 않는다.
+
 ## Codex
 
 Windows Codex 0.174.0-alpha.17에서 실제 Git 체크아웃의 신뢰와 프로젝트 훅 1건의 승인을 저장했다. 새 세션의 `hooks/list`가 해당 명령을 `enabled=true`, `trusted`로 보고했다. `hook/started`와 `hook/completed` 이벤트의 실행 ID가 일치했고 완료 이벤트에 실제 브랜치 상태가 담겼다. Git pre-commit은 커밋 시 독립적으로 실행된다.

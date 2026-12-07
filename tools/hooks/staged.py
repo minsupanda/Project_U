@@ -31,7 +31,7 @@ def check_lfs():
 def main():
     check_lfs()
     # Restrict the snapshot to validator inputs; never check out large assets.
-    paths = [":(top,glob)*.md", ":(glob).agents/skills/**/*",
+    paths = [":(top,glob)*.md", "Docs/GAME_DESIGN.md", ":(glob).codex/agents/*.toml", ":(glob).agents/skills/**/*",
              ":(glob)tools/**/*.py", ":(glob)tests/**/*.py"]
     with tempfile.TemporaryDirectory(prefix="project-u-index-") as folder:
         snapshot = Path(folder)

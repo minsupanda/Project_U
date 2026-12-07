@@ -9,7 +9,8 @@ P0는 현재 단계나 후속 작업을 막는 항목, P1은 그 다음 단계�
 | OPS-03 | P0 | 구축 결과 독립 검토와 재검증 | QA | OPS-02 | Cloud 완료. 독립 리뷰 수정 후 테스트 17건 통과, 렌더 픽셀 일치. PC 실기는 HOST-01로 추적 |
 | HOST-01 | P0 | 사용자 PC의 Unreal, Blender, 컴파일러, Git/LFS 조사 | Lead·도구 담당 | Windows 체크아웃 | 완료. 두 SDK로 x64 실행, UBT의 Win64 판정, Blender 렌더, Git 훅을 확인했다. [실측 결과](Docs/ENVIRONMENT.md) |
 | HOST-02 | P1 | 프로젝트 역할 호출과 Codex 시작 훅의 자동 실행 실측 | 사용자·QA | 실제 체크아웃에 대한 Codex 신뢰 및 명령 훅 승인 | 완료. 새 세션의 SessionStart 시작·완료 이벤트와 두 전문 역할의 제작·리뷰·수정·재검증을 확인했다. [훅 운영](Docs/HOOKS.md) |
-| DES-01 | P0 | Chat 기획을 확인하고 첫 플레이 검증 범위 확정 | 사용자·게임 디자인 | 사용자 기획 | 승인 대기. [GAME_DESIGN.md](GAME_DESIGN.md)에 출처와 수용 기준 연결 |
+| OPS-04 | P0 | 분야별 제작·독립 리뷰, 단일 기획 기준, Blender 형상 검토 운영 | Lead·도구 담당·QA | OPS-02, HOST-01/02 | 완료. [시각 검토 명령](Docs/VISUAL_REVIEW.md) 및 [회귀 결과](DEVELOPMENT_LOG.md) 참조. 실제 에셋 인수는 ART-01 이후 |
+| DES-01 | P0 | Chat 기획을 확인하고 첫 플레이 검증 범위 확정 | 사용자·게임 디자인 | 사용자 기획 | 승인 대기. [공식 기획 원본](Docs/GAME_DESIGN.md)에 출처와 수용 기준 연결 |
 | ENG-01 | P0 | 엔진 버전, SDK, 플랫폼과 프로젝트 유형 결정 | 사용자·Lead | HOST-01, DES-01 | 결정 대기. 호환성 근거와 사용자 승인 기록 |
 | ENG-02 | P1 | 프로젝트 생성 후 부팅과 첫 빌드·테스트 | 엔진 담당·QA | ENG-01 | 차단. 실제 프로젝트에서 [TECHNICAL_DESIGN.md](TECHNICAL_DESIGN.md)의 관련 검증 실행 |
 | ART-01 | P1 | 레퍼런스와 첫 에셋의 검증 조건 확정 | 아트 담당·사용자 | DES-01, 대상 기기 | 승인 대기. 레퍼런스 출처와 기준 화면 확정 |

@@ -6,7 +6,20 @@ import re
 import sys
 from pathlib import Path
 
+try:
+    import tomllib
+except ImportError:  # Older hosts can reuse an existing tomli installation.
+    try:
+        import tomli as tomllib
+    except ImportError:
+        tomllib = None
+
 ROOT = Path(__file__).resolve().parents[1]
+DESIGN_SOURCE = "Docs/GAME_DESIGN.md"
+REQUIRED_ROLES = {
+    "studio_maker", "studio_reviewer", "studio_level_designer",
+    "studio_technical_artist", "studio_gameplay_engineer", "studio_presentation_artist",
+}
 REQUIRED_SKILLS = {
     "project-u-design", "project-u-unreal", "project-u-environment-art",
     "project-u-presentation", "project-u-qa",
@@ -14,12 +27,31 @@ REQUIRED_SKILLS = {
 DOCUMENTS = (
     "AGENTS.md", "GAME_DESIGN.md", "ART_BIBLE.md", "TECHNICAL_DESIGN.md",
     "QUALITY_STANDARDS.md", "ROADMAP.md", "TASKS.md", "DECISIONS.md",
-    "DEVELOPMENT_LOG.md",
+    "DEVELOPMENT_LOG.md", DESIGN_SOURCE,
 )
 
 
 def markdown_body(text):
     return any(line.strip() and not line.lstrip().startswith("#") for line in text.splitlines())
+
+
+def check_role(path, text):
+    if tomllib is None:
+        return ["role TOML validation requires Python 3.11+ or an available tomli module"]
+    try:
+        role = tomllib.loads(text)
+    except tomllib.TOMLDecodeError as exc:
+        return [f"invalid role TOML: {exc}"]
+    errors = []
+    if role.get("name") != path.stem:
+        errors.append("role name must match its filename")
+    for key in ("description", "developer_instructions"):
+        if not isinstance(role.get(key), str) or not role[key].strip():
+            errors.append(f"role needs a nonempty {key}")
+    instructions = role.get("developer_instructions")
+    if isinstance(instructions, str) and DESIGN_SOURCE not in instructions:
+        errors.append(f"role instructions must reference {DESIGN_SOURCE}")
+    return errors
 
 
 def check_skill(path, content):
@@ -70,12 +102,21 @@ def validate(root):
                           for p in (root / directory).rglob("*.py"))
     documents = [root / filename for filename in DOCUMENTS]
     skills = [directory / "SKILL.md" for directory in skill_dirs]
-    for path in documents + skills + python_files:
+    roles = sorted((root / ".codex/agents").glob("*.toml"))
+    for name in sorted(REQUIRED_ROLES - {path.stem for path in roles}):
+        errors.append(f".codex/agents/{name}.toml: required role is missing")
+    source_readers = {root / "AGENTS.md", root / "GAME_DESIGN.md",
+                      *(root / ".agents/skills" / name / "SKILL.md" for name in REQUIRED_SKILLS)}
+    for path in documents + skills + python_files + roles:
         label = path.relative_to(root)
         try:
             content = path.read_text(encoding="utf-8-sig")
+            if path in source_readers and DESIGN_SOURCE not in content:
+                errors.append(f"{label}: reference the official design source {DESIGN_SOURCE}")
             if path.suffix == ".py":
                 ast.parse(content, filename=str(label))
+            elif path.suffix == ".toml":
+                errors.extend(f"{label}: {error}" for error in check_role(path, content))
             elif path.name == "SKILL.md":
                 errors.extend(f"{label}: {error}" for error in check_skill(path, content))
             elif not markdown_body(content):
@@ -94,7 +135,8 @@ def main():
         for error in errors:
             print(error, file=sys.stderr)
         return 1
-    print(f"PASS: {len(DOCUMENTS)} operating documents, {skills} skill files, {sources} Python sources")
+    roles = len(list((args.root / ".codex/agents").glob("*.toml")))
+    print(f"PASS: {len(DOCUMENTS)} documents, {skills} skills, {roles} roles, {sources} Python sources")
     return 0
 
 

@@ -29,12 +29,16 @@ class GitHookTests(unittest.TestCase):
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / path, destination)
         contract = runpy.run_path(str(ROOT / "tools/validate.py"))
+        design_source = contract["DESIGN_SOURCE"]
+        shutil.copytree(ROOT / ".codex/agents", self.root / ".codex/agents")
         for name in contract["DOCUMENTS"]:
-            (self.root / name).write_text("Fixture document.\n")
+            document = self.root / name
+            document.parent.mkdir(parents=True, exist_ok=True)
+            document.write_text(f"Fixture document. See {design_source}.\n")
         for name in contract["REQUIRED_SKILLS"]:
             skill = self.root / ".agents/skills" / name / "SKILL.md"
             skill.parent.mkdir(parents=True)
-            skill.write_text(f"---\nname: {name}\ndescription: test tool\n---\nRun the test.\n")
+            skill.write_text(f"---\nname: {name}\ndescription: test tool\n---\nRead {design_source}.\n")
         self.run_command("git", "add", ".")
 
     def run_command(self, *args, expected=0):
@@ -83,6 +87,19 @@ class GitHookTests(unittest.TestCase):
         self.run_command("git", "config", "core.hooksPath", "custom-hooks")
         self.install(expected=1)
         self.assertFalse((self.root / "custom-hooks").exists())
+
+    def test_index_preserves_design_source_and_role_handoff(self):
+        self.install()
+        self.commit()
+        self.run_command("git", "rm", "--cached", "Docs/GAME_DESIGN.md")
+        self.assertIn("GAME_DESIGN.md", self.commit(expected=1))
+        self.run_command("git", "add", "Docs/GAME_DESIGN.md")
+        role = self.root / ".codex/agents/studio_maker.toml"
+        original = role.read_bytes()
+        role.write_bytes(original.replace(b"Docs/GAME_DESIGN.md", b"old-design.md"))
+        self.run_command("git", "add", ".codex/agents")
+        role.write_bytes(original)
+        self.assertIn("studio_maker.toml", self.commit(expected=1))
 
     def test_unfiltered_and_filtered_binary(self):
         # Git for Windows can resolve LFS from its exec path outside PATH.

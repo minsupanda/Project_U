@@ -13,6 +13,13 @@ from tools import ue_verify, validate
 
 
 class ValidationTests(unittest.TestCase):
+    def test_role_toml_and_instruction_source(self):
+        role = Path("studio_maker.toml")
+        self.assertTrue(validate.check_role(role, 'name = [\n# Docs/GAME_DESIGN.md'))
+        comment_only = ('name="studio_maker"\ndescription="maker"\n'
+                        'developer_instructions="Read the design."\n# Docs/GAME_DESIGN.md')
+        self.assertTrue(validate.check_role(role, comment_only))
+
     def test_missing_documents_and_skills(self):
         with tempfile.TemporaryDirectory() as tmp:
             errors, skills, _ = validate.validate(Path(tmp))
@@ -24,7 +31,14 @@ class ValidationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             for name in validate.DOCUMENTS:
-                (root / name).write_text("# Heading\nAn instruction.", encoding="utf-8")
+                (root / name).parent.mkdir(parents=True, exist_ok=True)
+                (root / name).write_text(f"# Heading\nRead {validate.DESIGN_SOURCE}.", encoding="utf-8")
+            roles = root / ".codex/agents"
+            roles.mkdir(parents=True)
+            for name in validate.REQUIRED_ROLES:
+                (roles / f"{name}.toml").write_text(
+                    f'name = "{name}"\ndescription = "Fixture"\n'
+                    f'developer_instructions = "Read {validate.DESIGN_SOURCE}."')
             path = root / ".agents/skills/review/SKILL.md"
             path.parent.mkdir(parents=True)
             path.write_text("---\nname: review\ndescription: >-\n  Check a result.\n---\nRead the evidence.",
@@ -32,7 +46,8 @@ class ValidationTests(unittest.TestCase):
             for name in validate.REQUIRED_SKILLS:
                 required = root / ".agents/skills" / name / "SKILL.md"
                 required.parent.mkdir(parents=True)
-                required.write_text(path.read_text().replace("name: review", "name: " + name))
+                required.write_text(path.read_text().replace("name: review", "name: " + name)
+                                    + f"\nRead {validate.DESIGN_SOURCE}.")
             self.assertEqual(validate.validate(root)[0], [])
             path.write_text("---\nname: typo\ndescription: ''\n---\n# Heading", encoding="utf-8")
             (root / "tools").mkdir()

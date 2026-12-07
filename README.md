@@ -4,7 +4,7 @@ Unreal Engine 게임 개발을 위한 저장소다. 현재 단계는 스튜디�
 
 ## 시작
 
-저장소 루트에서 실행한다. Windows에서는 설치된 Python 3에 따라 `python` 또는 `py -3`를 사용한다.
+저장소 루트에서 실행한다. 전체 구성 검사는 TOML을 읽을 수 있는 Python을 사용한다. 이 PC의 Windows 실행기는 번들 Python 3.11을 찾는다. Python 3.11 이상은 표준 라이브러리를 사용하며, 구버전은 실행기에 이미 제공된 `tomli`가 필요하다.
 
 이 PC의 일반 Windows PowerShell에서는 아래 명령을 사용한다. 실행기가 설치된 Python 또는 Unreal 번들 Python을 찾고, 현재 명령에 필요한 Git과 Visual Studio x64 환경을 준비한다. 첫 명령은 PC 진단 JSON을 출력한다.
 
@@ -29,6 +29,8 @@ python -m unittest discover -s tests -v
 ## 인계 문서
 
 - [작업 규칙](AGENTS.md)과 [작업 목록](TASKS.md)에서 현재 승인 범위, 담당자와 차단 사유를 확인한다.
-- [기획](GAME_DESIGN.md), [아트](ART_BIBLE.md), [기술](TECHNICAL_DESIGN.md), [품질 기준](QUALITY_STANDARDS.md)은 제작과 평가에 사용한다.
+- [공식 기획 원본](Docs/GAME_DESIGN.md)과 [기획 변경 절차](GAME_DESIGN.md), [아트](ART_BIBLE.md), [기술](TECHNICAL_DESIGN.md), [품질 기준](QUALITY_STANDARDS.md)은 제작과 평가에 사용한다.
 - [로드맵](ROADMAP.md), [결정 이력](DECISIONS.md), [개발 로그](DEVELOPMENT_LOG.md)는 다음 세션의 기준점이다.
 - [환경 조사표](Docs/ENVIRONMENT.md)와 [Blender 렌더 증거](Docs/evidence/blender-probe.png)에서 실제 실행 범위를 확인한다.
+
+전문 담당 선택은 [AGENTS.md](AGENTS.md), 모델의 다각도 검사와 비교 명령은 [시각 검토 절차](Docs/VISUAL_REVIEW.md)를 따른다.
